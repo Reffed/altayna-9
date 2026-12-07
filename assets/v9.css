@@ -1,0 +1,122 @@
+/* Вариант 9 «Сказки у очага»: войлочная аппликация — кремовый войлок, красный, индиго и охра, белые швы */
+.tone-light {
+  --night: #F4EBDD; --night-2: #FFFBF3; --night-3: #F1E6D3;
+  --gold: #B8322A; --gold-soft: #22386B; --moon: #22386B;
+  --ink: #4D4A57; --ink-dim: #7E7684; --line: rgba(34,56,107,.14);
+  --glass: #FFFBF3; --glass-h: #F6E9D6;
+  --btn: #B8322A; --btn-fg: #FFF6E8; --btn-h: #22386B; --btn-h-fg: #FFF6E8; --btn-glow: rgba(184,50,42,.35);
+  --hdr: rgba(244,235,221,.92);
+  --lines-bg: linear-gradient(180deg, #EFE3CF, #F4EBDD);
+  --berries-bg: radial-gradient(70% 90% at 50% 100%, #F8DCC4 0%, #F4EBDD 70%);
+  --soon-bg: linear-gradient(135deg, #F7DCD4, #EEDDF0); --soon-h: #A3343A;
+  --buy-bg: linear-gradient(120deg, #E2E9F4, #F1E3EC 60%, #F8E6D2);
+  --award: #FBE7C6; --note: #FBE7C6;
+  --map-1: #EEE6CC; --map-2: #E6E3D2; --map-3: #DEE3EA; --map-edge: #CDBFA6; --map-peak: #BFC6DA; --map-town: #6B6475;
+  --dust: #D9A441; --orn: #B8322A;
+  --head: 'Alice', Georgia, serif; --body: 'Nunito', system-ui, sans-serif;
+}
+body.tone-light { --page: #F4EBDD; }
+:root, .hero, .footer, .tone-dark { --head: 'Alice', Georgia, serif; --body: 'Nunito', system-ui, sans-serif; }
+h1, h2, h3 { font-weight: 400; font-style: normal; letter-spacing: 0; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.eyebrow { letter-spacing: .16em; }
+/* войлочная фактура */
+body.tale9 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); }
+/* «шов» — пунктир по краю войлочных деталей */
+.card, .panel, .place-card, .level, .key, .tale-front, .tale-back, .berry-text, .map { outline: 1.5px dashed rgba(34,56,107,.22); outline-offset: -8px; }
+.card { background: #FFFBF3; }
+
+/* первый экран — войлочная сцена */
+.hero9 { background: #6F9CC9; color: #FFF6E8; }
+.felt-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #4E7DB5 0%, #7DAAD3 45%, #CFE2EE 78%); }
+.hero9::before { content: ''; position: absolute; inset: 0; z-index: 4; pointer-events: none; mix-blend-mode: multiply; opacity: .55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); }
+.hero9 { align-items: flex-start; min-height: max(680px, 100svh); }
+.hero9 .layer { position: absolute; inset: 0; z-index: 1; }
+.hero9 .layer.land { top: auto; height: min(64%, 48vw); }
+.hero9 .layer svg { width: 100%; height: 100%; display: block; }
+.hero9 .layer.l-near { z-index: 3; }
+.hero9 .st { fill: none; stroke: rgba(255,250,238,.75); stroke-width: 2; stroke-dasharray: 7 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hero9 .sun circle:first-of-type { fill: #E9B44C; }
+.hero9 .rays path { fill: #E9B44C; }
+.hero9 .rays { transform-origin: 1120px 210px; animation: spin 80s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero9 .cloud path:first-child { fill: #FFF8EC; }
+.hero9 .cloud.c1 { animation: cl 46s ease-in-out infinite alternate; } .hero9 .cloud.c2 { animation: cl 60s ease-in-out infinite alternate-reverse; }
+@keyframes cl { to { transform: translateX(120px); } }
+.hero9 .m1 { fill: #34508C; } .hero9 .snow { fill: #FFF8EC; }
+.hero9 .m2 { fill: #5F8A4A; } .hero9 .l-mid .trees path { fill: #3E6A3A; }
+.hero9 .m3 { fill: #C0453A; } .hero9 .l-near .trees path { fill: #2F5A37; }
+.hero9 .lake path:first-child { fill: #3E78B0; }
+.hero9 .gold { cursor: pointer; outline: none; }
+.hero9 .hit { fill: transparent; stroke: none; }
+.hero9 .gold circle:not(.hit) { fill: #E9B44C; opacity: .55; transition: opacity .3s; }
+.hero9 .gold .glint { fill: none; stroke: #FFE7A6; stroke-width: 2; stroke-linecap: round; opacity: 0; animation: glint 4s ease-in-out infinite; }
+@keyframes glint { 0%, 70%, 100% { opacity: 0; } 80% { opacity: 1; } }
+.hero9 .gold:hover circle:not(.hit), .hero9 .gold:focus-visible circle:not(.hit) { opacity: 1; }
+.hero9 .gold.found circle:not(.hit) { opacity: 1; animation: coin 1s ease; transform-origin: 742px 808px; }
+@keyframes coin { 50% { transform: translateY(-30px) scale(1.6); } }
+.hero9 .swan { cursor: pointer; outline: none; }
+.hero9 .swan path:first-of-type { fill: #FFF8EC; }
+.hero9 .swan .st { stroke: rgba(34,56,107,.35); }
+.hero9 .sw1 { animation: bob 5s ease-in-out infinite; } .hero9 .sw2 { animation: bob 6s ease-in-out -2s infinite; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+.hero9 .swan.glide { animation: glide 2.4s ease-in-out; }
+@keyframes glide { 50% { transform: translateX(-60px); } }
+.hero9 .sw2.glide { animation-name: glide2; } @keyframes glide2 { 50% { transform: translateX(60px); } }
+.hero9 .ail .wall { fill: #D9A441; } .hero9 .ail .roof { stroke: #7A4A22; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.hero9 .ail .door { fill: #7A4A22; } .hero9 .ail .st { stroke: rgba(122,74,34,.5); }
+.hero9 .smoke { fill: none; stroke: rgba(255,250,240,.8); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 20 14; animation: smoke 3s linear infinite; }
+@keyframes smoke { to { stroke-dashoffset: -68; } }
+.hero9 .content { z-index: 5; padding-top: 130px; padding-bottom: 30px; }
+.hero9 h1 { color: #FFF8EC; max-width: 17ch; font-size: clamp(2.4rem, 5.2vw, 4.4rem); text-shadow: 0 3px 0 rgba(34,56,107,.35); }
+.hero9 .eyebrow { color: #FFE7A6; }
+.hero9 .lead { color: #FFF8EC; text-shadow: 0 2px 12px rgba(34,56,107,.55); }
+.hero9 .rotator { color: #FFE7A6; border-bottom-color: rgba(255,231,166,.6); }
+.hero9 .btn.ghost { background: rgba(255,248,236,.18); color: #FFF8EC; border-color: rgba(255,248,236,.5); }
+.gold-hint { display: inline-block; margin-top: 20px; padding: 6px 14px; border-radius: 99px; background: rgba(34,56,107,.45); font-size: .88rem; letter-spacing: .05em; color: rgba(255,248,236,.9); animation: hint 3.2s ease-in-out infinite; }
+.hero9 .felt-edge { position: absolute; left: 0; right: 0; bottom: -1px; height: 34px; z-index: 4;
+  background: radial-gradient(circle at 18px -6px, transparent 22px, var(--page) 23px) 0 0 / 36px 34px repeat-x; }
+.hero9 .mist, .hero9 .scroll-hint { display: none; }
+@media (max-width: 700px) {
+  .hero9 .content { padding-top: 110px; }
+  .hero9 .layer.land { height: 44%; }
+}
+
+/* сказки-перевёртыши */
+.tale { perspective: 1200px; cursor: pointer; min-height: 330px; }
+.tale-in { min-height: 330px; transition: transform .8s cubic-bezier(.3,.7,.3,1); transform-style: preserve-3d; }
+.tale.flipped .tale-in { transform: rotateY(180deg); }
+.tale-front, .tale-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; }
+.tale-front { background: color-mix(in srgb, var(--c) 16%, #FFFBF3); }
+.tale-front .tale-ic { width: 96px; height: 96px; margin: 8px 0 auto; }
+.tale-turn { margin-top: 14px; font-size: .85rem; font-weight: 700; color: var(--c); }
+.tale-turn::after { content: ' ↻'; }
+.tale-back { background: #FFFBF3; transform: rotateY(180deg); font-size: .98rem; }
+.tale:hover .tale-front { background: color-mix(in srgb, var(--c) 24%, #FFFBF3); }
+.tale-moral { color: #22386B; }
+.tales { background: linear-gradient(180deg, transparent, rgba(217,164,65,.08)); }
+
+/* звезда в корзину — красный войлочный ромбик */
+.fly-star { background: #B8322A; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); filter: drop-shadow(0 0 3px rgba(255,248,236,.9)); }
+.fireflies { display: none; }
+.panorama .pbg { background-image: url(../img/photo/teletskoe-green.webp); }
+.panorama .pbg::after { background: linear-gradient(180deg, var(--page) 0%, rgba(34,56,107,.28) 26%, rgba(34,56,107,.42) 74%, var(--page) 100%); }
+.hero .front svg path { display: none; }
+.level.l3 { background: linear-gradient(135deg, #22386B, #3E5D99); }
+.bonus-card { background: linear-gradient(135deg, #22386B, #3E5D99 60%, #B8322A); }
+.video { background: linear-gradient(135deg, #22386B, #5A3A6B); }
+.footer { background: #1B2747; }
+.header.float .bar { background: rgba(34,56,107,.28); border-color: rgba(255,248,236,.3); }
+@media (max-width: 960px) { .tone-light .header.solid .nav, .nav { background: #FFFBF3; color: #22386B; } }
+
+/* слои сцены уезжают с разной скоростью — параллакс на CSS, как в 5–7 */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.no-par) .hero9 .l-sun, html:not(.no-par) .hero9 .l-far, html:not(.no-par) .hero9 .l-mid { animation: p9 linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    html:not(.no-par) .hero9 .l-sun { --p9: 38vh; } html:not(.no-par) .hero9 .l-far { --p9: 22vh; } html:not(.no-par) .hero9 .l-mid { --p9: 10vh; }
+  }
+}
+@keyframes p9 { to { transform: translate3d(0, var(--p9), 0); } }
+@media (prefers-reduced-motion: reduce) { .hero9 .rays, .hero9 .cloud, .hero9 .swan, .hero9 .smoke, .gold-hint, .hero9 .gold .glint { animation: none !important; } }
+.shot .hero9 .rays, .shot .hero9 .cloud, .shot .hero9 .swan, .shot .hero9 .smoke { animation: none !important; }
